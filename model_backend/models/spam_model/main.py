@@ -10,7 +10,8 @@ from sklearn.metrics import accuracy_score
 from sklearn.base import BaseEstimator, TransformerMixin
 
 #read the csv 
-data = pd.read_csv('./hate.csv')
+data = pd.read_csv('./spam.csv')
+data = data[['v1', 'v2']]
 
 # split train_test
 train_message, test_message, train_label, test_label = train_test_split(data['tweet'], data['class'], test_size=0.2, random_state=42)
@@ -44,7 +45,8 @@ pipeline = Pipeline([
 train_message = pipeline.fit_transform(train_message)
 model = MultinomialNB()
 model.fit(train_message, train_label)
+print("Model Trained Successfully")
 
 #dump the model and the transform pipeline
-joblib.dump(model, "hate_model.pkl")
+joblib.dump(model, "spam_model.pkl")
 joblib.dump(pipeline, "pipeline.pkl")

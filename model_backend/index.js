@@ -29,7 +29,7 @@ app.use(cors({
     
 // })
 
-app.post('/check', async(req, res)=>{
+app.post('/mail_check', async(req, res)=>{
   console.log(req.body);
   const {mail} = req.body;
 
